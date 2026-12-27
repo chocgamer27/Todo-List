@@ -3,18 +3,32 @@
 <body>
     <link rel="stylesheet" href="styles.css">
 
-    <div class="Background"></div>
+    <div class="Background" id="Background"></div>
     <textarea class="Title" placeholder="Todo List Title Here!""></textarea>
-    <button class="New-Todo">New Todo!</button>
-    <textarea class="TodoText" placeholder="This is an example Todo, Click on the text text to change it"></textarea>
+    <button class="New-Todo" id="NewTodo">New Todo!</button>
+    <textarea class="TodoText" id="T0" placeholder="This is an example Todo, Click on the text text to change it"></textarea>
     
-    <button class="FinishTodo" id="1">✅</button>
-    <button class="RemoveTodo" id="1">🗑️</button>
+    <button class="FinishTodo" id="F0">✅</button>
+    <button class="RemoveTodo" id="R0">🗑️</button>
 
 </body>
 
 
 <script>
+
+    let CurrentID = 0;
+    let Background = document.getElementById("Background")
+
+    let NewTodoButton = document.getElementById("NewTodo");
+    NewTodoButton.addEventListener("click", () => {
+        console.log("Clicked")
+        CurrentID++
+        let PrevTodo = document.getElementById(`T${CurrentID-1}`)
+        let Newtodo = document.createElement("textarea")
+        Newtodo.className = "TodoText"
+        //Newtodo.top = `${PrevTodo.top+CurrentID*10}%`
+        Background.appendChild(Newtodo)
+    });
 
 
 
