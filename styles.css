@@ -1,0 +1,58 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    background: linear-gradient(to top, #001c3bb7, #0067dd8b);
+}
+
+
+
+.Background {
+    width: 90%;
+    height: 85%;
+    background: linear-gradient(to top, #001d3da6, #489dff8f);
+    left: 5%;
+    top: 12.5%;
+    position: absolute;
+    border-radius: 100px;
+}
+
+.Title {
+    width: 90%;
+    height: 10%;
+    position: absolute;
+    top: 1%;
+    left: 5%;
+    text-align: center;
+    align-content: center;
+    font-size: 60px;
+    font-family: cursive;
+    resize: none;
+    background: linear-gradient(to top, #0087cbb7, #00ddd68b);
+    border: 0;
+    border-radius: 30px;
+
+}
+.New-Todo {
+    width: 5%;
+    height: 5%;
+    position: absolute;
+    top: 30%;
+    left: 10%;
+    font-size: 103.1%;
+    font-family: cursive;
+    
+}
+
+.TodoText {
+    width: 60%;
+    height: 8%;
+    resize: none;
+    position: absolute;
+    top: 20%;
+    left: 20%;
+    font-size: xx-large;
+}
+
+.TodoButton {
+    width: 1%;
+}
