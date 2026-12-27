@@ -24,7 +24,7 @@ html, body {
     left: 5%;
     text-align: center;
     align-content: center;
-    font-size: 60px;
+    font-size: 57px;
     font-family: cursive;
     resize: none;
     background: linear-gradient(to top, #0087cbb7, #00ddd68b);
@@ -32,14 +32,15 @@ html, body {
     border-radius: 30px;
 
 }
+
 .New-Todo {
     width: 5%;
     height: 5%;
     position: absolute;
     top: 30%;
     left: 10%;
-    font-size: 103.1%;
     font-family: cursive;
+    border-radius: 10px;
     
 }
 
@@ -51,8 +52,28 @@ html, body {
     top: 20%;
     left: 20%;
     font-size: xx-large;
+    overflow: hidden;
+    border-radius: 10px;
 }
 
-.TodoButton {
-    width: 1%;
+.RemoveTodo {
+    position: absolute;
+    background-color: #ff00007a;
+    border: none;
+    width: 5%;
+    top: 21.125%;
+    right: 10%;
+    font-size: xx-large;
+    border-radius: 10px;
+}
+
+.FinishTodo {
+    position: absolute;
+    background-color: #5eff697a;
+    border: none;
+    width: 5%;
+    border-radius: 10px;
+    font-size: xx-large;
+    top: 21.125%;
+    left: 10%;
 }
