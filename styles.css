@@ -70,12 +70,12 @@ html, body {
 }
 
 .FinishTodo {
-    position: absolute;
     background-color: #5eff697a;
     border: none;
+    height: 5%;
     width: 5%;
     border-radius: 10px;
-    font-size: xx-large;
-    top: 21.125%;
-    left: 10%;
+    font-size: x-large;
+    flex-shrink: 0;
+    margin: 0 auto;
 }

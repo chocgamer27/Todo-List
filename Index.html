@@ -5,12 +5,7 @@
 
     <div class="Background" id="Background"></div>
     <textarea class="Title" placeholder="Todo List Title Here!""></textarea>
-    <button class="New-Todo" id="NewTodo">New Todo!</button>
-    <textarea class="TodoText" id="T0" placeholder="This is an example Todo, Click on the text text to change it"></textarea>
-    
-    <button class="FinishTodo" id="F0">✅</button>
-    <button class="RemoveTodo" id="R0">🗑️</button>
-
+    <button class="New-Todo" id="NewTodo">New Todo!</button>    
 </body>
 
 
@@ -19,15 +14,28 @@
     let CurrentID = 0;
     let Background = document.getElementById("Background")
 
+
+    function MakeNewTodo(){
+        CurrentID++;
+        let Newtodo = document.createElement("textarea");
+        Newtodo.className = "TodoText";
+        if (CurrentID == 1){
+            Newtodo.textContent = `This is an Example Todo!`;
+        }
+        Newtodo.id = `T${CurrentID}`;
+        let NewTodoFinish = document.createElement("button");
+        NewTodoFinish.className = "FinishTodo";
+
+        Background.appendChild(Newtodo);
+        Background.appendChild(NewTodoFinish);
+
+    }
+
+    MakeNewTodo();
+
     let NewTodoButton = document.getElementById("NewTodo");
     NewTodoButton.addEventListener("click", () => {
-        console.log("Clicked")
-        CurrentID++
-        let PrevTodo = document.getElementById(`T${CurrentID-1}`)
-        let Newtodo = document.createElement("textarea")
-        Newtodo.className = "TodoText"
-        //Newtodo.top = `${PrevTodo.top+CurrentID*10}%`
-        Background.appendChild(Newtodo)
+        MakeNewTodo();
     });
 
 
