@@ -5,36 +5,63 @@
 
     <div class="Background" id="Background"></div>
     <textarea class="Title" placeholder="Todo List Title Here!""></textarea>
-    <button class="New-Todo" id="NewTodo">New Todo!</button>    
 </body>
 
 
 <script>
 
     let CurrentID = 0;
-    let Background = document.getElementById("Background")
+    let Background = document.getElementById("Background");
 
+    const NewTodoButton = document.createElement("button");
+    NewTodoButton.className = "New-Todo";
+    NewTodoButton.id = "NewTodo";
+    NewTodoButton.textContent = "New Todo!";
+    document.body.appendChild(NewTodoButton);
 
     function MakeNewTodo(){
         CurrentID++;
-        let Newtodo = document.createElement("textarea");
-        Newtodo.className = "TodoText";
+
+        let TodoContainer = document.createElement("div");
+        TodoContainer.className = "TodoContainer";
+        TodoContainer.id = `C${CurrentID}`
+
+        let NewTodoText = document.createElement("textarea");
+        NewTodoText.className = "TodoText";
+        NewTodoText.placeholder = `Type your Todo here!`
         if (CurrentID == 1){
-            Newtodo.textContent = `This is an Example Todo!`;
+            NewTodoText.textContent = `This is an Example Todo!`;
         }
-        Newtodo.id = `T${CurrentID}`;
+        NewTodoText.id = `T${CurrentID}`;
+
         let NewTodoFinish = document.createElement("button");
         NewTodoFinish.className = "FinishTodo";
         NewTodoFinish.textContent = `✅`;
+        NewTodoFinish.id = `F${CurrentID}`;
 
-        Background.appendChild(Newtodo);
-        Background.appendChild(NewTodoFinish);
+        let NewTodoRemove = document.createElement("button");
+        NewTodoRemove.className = "RemoveTodo";
+        NewTodoRemove.textContent = `🗑️`;
+        NewTodoRemove.id = `R${CurrentID}`
+
+        NewTodoFinish.addEventListener("click", () => {
+            FinishTodo(CurrentID)
+        })
+        NewTodoRemove.addEventListener("click", () => {
+            RemoveTodo(CurrentID)
+        })
+
+        TodoContainer.appendChild(NewTodoFinish);
+        TodoContainer.appendChild(NewTodoText);
+        TodoContainer.appendChild(NewTodoRemove);
+
+        Background.appendChild(TodoContainer);
+        Background.appendChild(NewTodoButton);
 
     }
 
     MakeNewTodo();
 
-    let NewTodoButton = document.getElementById("NewTodo");
     NewTodoButton.addEventListener("click", () => {
         MakeNewTodo();
     });
