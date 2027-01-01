@@ -1,6 +1,7 @@
 html, body {
     background: linear-gradient(to top, #001c3bb7, #0067dd8b);
-    height: 100%;
+    min-height: 100%;
+    height: auto;
     margin: 0;
 }
 
@@ -10,7 +11,7 @@ html, body {
     background: linear-gradient(to top, #001d3da6, #489dff8f);
     width: 90%;
     left: 5%;
-    top: 12.5%;
+    margin-top: 100px;
     gap: 10%;
     position: absolute;
     display: flex;
