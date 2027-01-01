@@ -35,7 +35,12 @@ html, body {
     resize: none;
     border: 0;
     border-radius: 30px;
+    scrollbar-width: none;
 
+}
+
+.Title::placeholder {
+    color: black;
 }
 
 .New-Todo {
@@ -85,4 +90,17 @@ html, body {
     height: 80px;
     flex-shrink: 0;
     padding-bottom: 25px;
+}
+
+.Finished {
+    background-color: #5eff697a;
+    text-decoration: line-through;
+    width: 70%;
+    height: 80px;
+    resize: none;
+    font-size: xx-large;
+    overflow: hidden;
+    border-radius: 10px;
+    flex-shrink: 0;
+    margin: 0 auto;
 }

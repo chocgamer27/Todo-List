@@ -19,6 +19,22 @@
     NewTodoButton.textContent = "New Todo!";
     document.body.appendChild(NewTodoButton);
 
+    function RemoveTodo(ElementId){
+
+        let TodoHolder = document.getElementById(`C${ElementId}`);
+        TodoHolder.remove()
+
+    }
+
+    function FinishTodo(ElementId){
+
+        let TodoHolder = document.getElementById(`T${ElementId}`)
+        TodoHolder.className = "Finished"
+
+        let TodoButton =  document.getElementById(`F${ElementId}`)
+        TodoButton.remove()
+    }
+
     function MakeNewTodo(){
         CurrentID++;
 
@@ -44,11 +60,13 @@
         NewTodoRemove.textContent = `🗑️`;
         NewTodoRemove.id = `R${CurrentID}`
 
+        let TodoId = CurrentID
+
         NewTodoFinish.addEventListener("click", () => {
-            FinishTodo(CurrentID)
+            FinishTodo(TodoId)
         })
         NewTodoRemove.addEventListener("click", () => {
-            RemoveTodo(CurrentID)
+            RemoveTodo(TodoId)
         })
 
         TodoContainer.appendChild(NewTodoFinish);
